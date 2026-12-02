@@ -13,7 +13,6 @@
 "ar|كل بضع ثوانٍ يرسل القراءات عبر الواي فاي إلى هذا الموقع، وتعرض الشاشة الصغيرة على الأصيص وجه النبتة.": "d706267057cb51fd.mp3",
 "ar|كل مهمة تُنجز تزرع شجرة افتراضية على خريطة عُمان، استلهامًا من المبادرة الوطنية لزراعة عشرة ملايين شجرة.": "ffa7b119f026fe6f.mp3",
 "ar|مثلًا قولوا لي: «حوّل المظهر إلى الداكن» أو «متى أسقي النبتة؟»، وسأنفّذ الطلب أو أجيب.": "0d494bb7121352fe.mp3",
-"ar|مثلًا: حساس الضوء يقيس بوحدة اللوكس، وعندما يقل الضوء عن 10 لوكس يعرف الأصيص أن الليل حلّ، فيظهر الوجه النعسان.": "4005db0c7827724e.mp3",
 "ar|مثلًا: في صيف عُمان، السقي بعد المغرب يوفّر الماء، لأن الشمس لا تبخّره بسرعة.": "3ad45679b85321df.mp3",
 "ar|مرحبًا، أنا نعناع! في حوالي ثلاث دقائق سأعرّفكم على Sprout، الأصيص الذكي من فريقنا في عُمان.": "bdf9ff374c3cf997.mp3",
 "ar|هذا أنا! أجيب عن الأسئلة بالعربية والإنجليزية، كتابةً أو بالصوت، وأشير إلى ما أتحدّث عنه.": "203842201bb406e0.mp3",
@@ -24,7 +23,6 @@
 "ar|هنا يمكنكم تحريك المؤشرات ومشاهدة الوجه يتغيّر مباشرة.": "213abcc919af32c1.mp3",
 "ar|وقسم Sprout لعُمان يربط النباتات ببلدنا: خريطة الزراعة، والأفلاج، وصحة النخيل.": "19971adb421169e2.mp3",
 "en|Hi, I'm Minty! In about three minutes I'll show you Sprout, the smart plant pot from our team in Oman.": "86d520393bd11ca2.mp3",
-"en|Inside the pot is an ESP32 board with four sensors: soil moisture, temperature, air humidity and light.": "d52859fc461746ca.mp3",
 "en|That is the tour! Everything you saw really works: try it yourself.": "0dec16323bb57e3f.mp3",
 "en|This little pot measures its plant and shows how it feels with a face. Here it is, working on demo data.": "23d30e4157a85992.mp3"
 }
