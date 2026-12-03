@@ -23,7 +23,19 @@
 "ar|هنا يتعلّم الطلاب وهم يلعبون: اختبارات، ومختبر للنبتة، ومهمات تكسبهم النقاط.": "9082c25947118e60.mp3",
 "ar|هنا يمكنكم تحريك المؤشرات ومشاهدة الوجه يتغيّر مباشرة.": "213abcc919af32c1.mp3",
 "ar|وقسم Sprout لعُمان يربط النباتات ببلدنا: خريطة الزراعة، والأفلاج، وصحة النخيل.": "19971adb421169e2.mp3",
+"en|Every few seconds it sends the readings over Wi-Fi to this website, and the small screen on the pot shows the plant's face.": "b849fc5bca75a3ca.mp3",
+"en|Fixed rules choose the face, the same on the pot and on the site. The AI never decides the plant's state; it only explains it.": "781789f17581fc2b.mp3",
+"en|For example, tell me \"switch to dark mode\" or \"when should I water the plant?\", and I'll do it or answer.": "9be8bd357b34f7f9.mp3",
+"en|For example, the light sensor measures in lux: under 10 lux the pot knows it is night, and the sleepy face appears.": "3d715af157d6c671.mp3",
+"en|Here you can move the sliders and watch the face change, live.": "e587c3e1284c8809.mp3",
 "en|Hi, I'm Minty! In about three minutes I'll show you Sprout, the smart plant pot from our team in Oman.": "86d520393bd11ca2.mp3",
+"en|If the soil gets dry or it gets too hot, you get an alert with clear advice.": "df40585a410af856.mp3",
+"en|Inside the pot is an ESP32 board with four sensors: soil moisture, temperature, air humidity and light.": "d52859fc461746ca.mp3",
+"en|My answers come from the project's own facts and the plant's real readings.": "86734a49964d82dc.mp3",
+"en|Students learn here by playing: quizzes, a plant lab, and missions that earn points.": "81c02c4cdf79ae65.mp3",
 "en|That is the tour! Everything you saw really works: try it yourself.": "0dec16323bb57e3f.mp3",
-"en|This little pot measures its plant and shows how it feels with a face. Here it is, working on demo data.": "23d30e4157a85992.mp3"
+"en|That's me! I answer questions in Arabic and English, by text or by voice, and I point at what I'm talking about.": "7dc48e4e3410f871.mp3",
+"en|This is the dashboard, with the real readings from the pot and a health score.": "e76ce5bc1263b7c4.mp3",
+"en|This little pot measures its plant and shows how it feels with a face. Here it is, working on demo data.": "23d30e4157a85992.mp3",
+"en|Try it: bring the soil moisture under 25 percent, and the face turns thirsty straight away.": "12f966801374c3bf.mp3"
 }
