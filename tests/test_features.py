@@ -348,3 +348,14 @@ def test_new_account_sees_the_shared_pot_readings(client):
     signup(client, username="newbie")
     assert client.get("/api/live").get_json()["reading"]["soil"] == 44
     assert client.get("/api/history").status_code == 200
+
+
+def test_only_admin_changes_plant_type(client):
+    """Every account watches the same pot: a normal account sees the plant type, only the admin switches it."""
+    signup(client, "judge1")
+    assert client.post("/api/profile", json={"id": "basil"}).status_code == 403
+    assert client.get("/api/profiles").status_code == 200
+    client.post("/api/logout")
+    login_admin(client)
+    assert client.post("/api/profile", json={"id": "basil"}).status_code == 200
+    assert client.get("/api/profiles").get_json()["current"] == "basil"

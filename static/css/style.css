@@ -1911,3 +1911,4 @@ body[data-page="share"] .mb, body[data-page="share"] .mb-show { display: none !i
 .trail-path a:hover { color: var(--ink); text-decoration: underline; }
 .trail-path [aria-current] { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .trail { margin-bottom: 12px; gap: 8px; } .trail-path { font-size: 12.5px; } .trail-back { min-height: 36px; } }
+.lib-admin-note { margin: 0 0 12px; }

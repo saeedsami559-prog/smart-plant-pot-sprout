@@ -218,7 +218,10 @@
       <h3>${esc(t('lib.tips'))}</h3><ul class="tips">${p.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h3>${esc(t('lib.faces'))}</h3><p class="lib-faces">${p.faces.length ? p.faces.map(f => `<span class="badge" data-level="warn">${esc(t('face.' + f))}</span>`).join(' ') : `<span class="caption">${esc(t('lib.noFaces'))}</span>`}</p>
       <h3>${esc(t('care.title'))}</h3><p class="caption">${['fertilise', 'rotate', 'clean', 'repot'].map(k => esc(t('care.' + k)) + ': ' + esc(t('care.every', { n: p.care[k] }))).join(' · ')}</p>
-      ${!S.viewer && p.id !== d.current ? `<button type="button" class="btn small" data-use="${esc(p.id)}">${esc(t('lib.use'))}</button>` : ''}</article>`).join('');
+      ${p.id === d.current ? '' : S.isAdmin ? `<button type="button" class="btn small" data-use="${esc(p.id)}">${esc(t('lib.use'))}</button>` : ''}</article>`).join('');
+    let note = $('#libAdminNote');   // one line above the cards, not one per card
+    if (!note) { note = document.createElement('p'); note.id = 'libAdminNote'; note.className = 'caption lib-admin-note'; $('#library').before(note); }
+    note.hidden = S.isAdmin; note.textContent = t('prof.adminOnly');
   }
   $('#library').addEventListener('click', async e => {
     const b = e.target.closest('[data-use]'); if (!b) return;
