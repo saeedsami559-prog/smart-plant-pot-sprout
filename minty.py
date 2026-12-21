@@ -44,10 +44,7 @@ HHMM = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 def allowed_actions(user):
     if user is None:
         return VISITOR_ACTIONS
-    if user["access"] == "viewer":
-        return USER_ACTIONS
-    # every account watches the same pot, so only the admin switches its plant type
-    return OWNER_ACTIONS if user["role"] == "admin" else OWNER_ACTIONS - {"plant_type"}
+    return USER_ACTIONS if user["access"] == "viewer" else OWNER_ACTIONS
 
 
 def can_doc(user):

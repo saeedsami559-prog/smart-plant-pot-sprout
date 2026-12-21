@@ -107,10 +107,10 @@ def test_visitor_actions_are_limited_to_moving_around(client, monkeypatch):
 def test_signed_in_owner_can_set_times_and_the_plant(client, monkeypatch):
     signup(client)
     d, system = ask_with_action(client, monkeypatch, {"type": "morning", "arg": "07:30"})
-    assert d["action"] == {"type": "morning", "on": True, "time": "07:30"} and '"plant_type"' not in system   # shared pot: admin only
+    assert d["action"] == {"type": "morning", "on": True, "time": "07:30"} and '"plant_type"' in system
     assert ask_with_action(client, monkeypatch, {"type": "quiet", "arg": "22:00 - 06:30"})[0]["action"] == {"type": "quiet", "on": True, "from": "22:00", "to": "06:30"}
     assert ask_with_action(client, monkeypatch, {"type": "alert", "arg": "temp:off"})[0]["action"] == {"type": "alert", "key": "temp", "on": False}
-    assert ask_with_action(client, monkeypatch, {"type": "plant_type", "arg": "basil"})[0]["action"] is None
+    assert ask_with_action(client, monkeypatch, {"type": "plant_type", "arg": "basil"})[0]["action"] == {"type": "plant_type", "id": "basil"}
     assert ask_with_action(client, monkeypatch, {"type": "plant_name", "arg": "Nana"})[0]["action"] == {"type": "plant_name", "name": "Nana"}
     # bad values and unknown actions are dropped
     for bad in ({"type": "morning", "arg": "25:00"}, {"type": "alert", "arg": "door:on"}, {"type": "delete_account", "arg": ""},
@@ -124,13 +124,6 @@ def test_read_only_family_cannot_change_the_pot():
     assert minty.parse_action({"type": "plant_name", "arg": "Nana"}, viewer) is None
     assert minty.parse_action({"type": "watered", "arg": ""}, viewer) == {"type": "watered"}
     assert "plant_type" not in minty.can_doc(viewer)
-
-
-def test_only_the_admin_switches_the_plant_type_through_minty():
-    owner, admin = {"access": "owner", "role": "user"}, {"access": "owner", "role": "admin"}
-    assert minty.parse_action({"type": "plant_type", "arg": "mint"}, owner) is None
-    assert minty.parse_action({"type": "plant_name", "arg": "Nana"}, owner) == {"type": "plant_name", "name": "Nana"}
-    assert minty.parse_action({"type": "plant_type", "arg": "mint"}, admin) == {"type": "plant_type", "id": "mint"}
 
 
 def test_explain_the_whole_site_starts_the_tour_even_without_ai(client, monkeypatch):

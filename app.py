@@ -733,7 +733,7 @@ def get_profiles():
 
 
 @app.post("/api/profile")
-@admin_required   # one pot is shared by every account: only the admin switches its plant type
+@owner_required
 def set_profile():
     pid = (request.get_json(silent=True) or {}).get("id")
     if pid not in rules.PROFILES:

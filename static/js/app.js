@@ -508,8 +508,8 @@
     S.profiles = d.profiles;
     $('#profileSel').innerHTML = d.profiles.map(p => `<option value="${esc(p.id)}">${esc(t('plantName.' + p.id))}</option>`).join('');
     $('#profileSel').value = profileId || d.current;
-    $('#profileSel').disabled = !S.isAdmin;   // one pot for everyone: only the admin switches the plant type
-    $('#profileWrap').title = S.isAdmin ? '' : t('prof.adminOnly');
+    $('#profileSel').disabled = S.viewer;
+    $('#profileWrap').title = S.viewer ? t('prof.viewerOnly') : '';
   }
   S.refreshUser = async () => { const d = await api('/api/me'); S.user = d.user; paintUser(); return d.user; };
 
