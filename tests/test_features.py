@@ -359,3 +359,14 @@ def test_only_admin_changes_plant_type(client):
     login_admin(client)
     assert client.post("/api/profile", json={"id": "basil"}).status_code == 200
     assert client.get("/api/profiles").get_json()["current"] == "basil"
+
+
+def test_server_stamps_readings_in_the_pot_time_zone(client):
+    """The pot sends no clock; the server's stamp is Oman time (UTC+4) even on a UTC host."""
+    import os as _os
+    send_reading(client)   # no "ts" in the body, like the real pot
+    ts = sprout.live["reading"]["ts"]
+    if hasattr(time, "tzset"):
+        assert _os.environ["TZ"] in ("Asia/Muscat", "<+04>-4")
+        expect = time.strftime("%H", time.gmtime(time.time() + 4 * 3600))
+        assert ts[11:13] == expect, ts

@@ -23,6 +23,21 @@ import urllib.request
 from datetime import datetime, timedelta
 from functools import wraps
 
+# The pot has no clock: the server stamps each reading, and the face rules use that hour (night, light).
+# PythonAnywhere runs on UTC, so set the pot's own time zone here (Oman, UTC+4, no daylight saving).
+# POT_TZ overrides it, e.g. POT_TZ=Europe/London. Only the clock changes; time.time() stays the same.
+def _set_pot_tz():
+    if not hasattr(time, "tzset"):   # Windows: the laptop already uses its own local time; leave TZ alone
+        return
+    tz = os.environ.get("POT_TZ", "Asia/Muscat")
+    if not os.path.exists(os.path.join("/usr/share/zoneinfo", tz)) and "/" in tz:
+        tz = "<+04>-4"   # no time-zone files on this machine: plain UTC+4
+    os.environ["TZ"] = tz
+    time.tzset()
+
+
+_set_pot_tz()
+
 from flask import Flask, Response, jsonify, redirect, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
